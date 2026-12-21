@@ -1,0 +1,613 @@
+{
+  "schema_version": "public-daily-snapshot-v1",
+  "market_date": "2026-12-21",
+  "generated_at": "2026-12-21T15:40:03.728731Z",
+  "run_status": "COMPLETED",
+  "reason_code": null,
+  "status_message": "今日分析已完成，產生 1 筆模擬買賣決策。 公司事件採有限偵測，未保證完整覆蓋；漏判可能使紙上績效暫時失真。發現帳務疑慮後，結果須待查，不得作為可信績效或策略改善證據。",
+  "metadata": {
+    "product_version": "1.5.1",
+    "prompt_version": "chatgpt-open-v1.6",
+    "strategy_version": "strategy-ai-v1.0",
+    "model_label": "chatgpt_subscription|chatgpt-subscription-scheduled-task|scheduled-analysis-output-v1",
+    "privacy_profile": "redacted-v1",
+    "source_data_dates": [
+      "2026-12-21"
+    ]
+  },
+  "decision": {
+    "portfolio_view": "neutral",
+    "actions": [
+      {
+        "symbol": "2330",
+        "security_short_name": "台積電",
+        "security_label": "台積電（2330）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.99,
+        "thesis": "台積電（2330）單張本金由前次212.5萬元升至219.5萬元，仍超過可用現金。9月營收年增54.65%，保留成長研究。",
+        "invalidation_conditions": [
+          "含費單張可負擔且估值與集中度支持配置"
+        ],
+        "risk_flags": [
+          "整張成本超過淨值"
+        ]
+      },
+      {
+        "symbol": "2454",
+        "security_short_name": "聯發科",
+        "security_label": "聯發科（2454）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.99,
+        "thesis": "聯發科（2454）單張本金由363萬元升至383萬元，資金缺口擴大。9月營收月減13.69%，維持觀望。",
+        "invalidation_conditions": [
+          "整張可負擔且營收動能與估值改善"
+        ],
+        "risk_flags": [
+          "整張資金不足",
+          "營收月減"
+        ]
+      },
+      {
+        "symbol": "3105",
+        "security_short_name": "穩懋",
+        "security_label": "穩懋（3105）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.93,
+        "thesis": "穩懋（3105）單張權重由29.42%降至29.07%，降幅有限。9月營收年增29.97%，尚不足以支持近三成的單一部位。",
+        "invalidation_conditions": [
+          "單張權重降至15%附近，或多期獲利與估值足以補償集中風險"
+        ],
+        "risk_flags": [
+          "單張集中度高",
+          "開616元收579元"
+        ]
+      },
+      {
+        "symbol": "3661",
+        "security_short_name": "世芯-KY",
+        "security_label": "世芯-KY（3661）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.99,
+        "thesis": "世芯-KY（3661）單張本金由458.5萬元升至469.5萬元，遠超可用現金。9月營收年增496.00%，累計年增44.59%，仍須查核基期。",
+        "invalidation_conditions": [
+          "含費單張可負擔且成長持續性及估值獲驗證"
+        ],
+        "risk_flags": [
+          "整張資金不足",
+          "單月與累計成長差距大"
+        ]
+      },
+      {
+        "symbol": "3037",
+        "security_short_name": "欣興",
+        "security_label": "欣興（3037）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.94,
+        "thesis": "欣興（3037）單張權重由31.78%升至32.69%。第二季淨利約為營業利益1.99倍，獲利來源疑慮延續。",
+        "invalidation_conditions": [
+          "經常性獲利來源釐清，且估值與集中度支持配置"
+        ],
+        "risk_flags": [
+          "單張近三分之一淨值",
+          "獲利來源待查"
+        ]
+      },
+      {
+        "symbol": "1303",
+        "security_short_name": "南亞",
+        "security_label": "南亞（1303）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.86,
+        "thesis": "南亞（1303）由197元回升至201元。9月營收年增55.26%，但第二季淨利約為營業利益2.80倍，維持經常性獲利查核。",
+        "invalidation_conditions": [
+          "獲利差額來源及持續性可核對，估值合理"
+        ],
+        "risk_flags": [
+          "業外收益持續性未知",
+          "近期價格波動大"
+        ]
+      },
+      {
+        "symbol": "3443",
+        "security_short_name": "創意",
+        "security_label": "創意（3443）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.99,
+        "thesis": "創意（3443）9月營收年增97.78%，單張本金由676萬元升至680萬元，持續超出預算。",
+        "invalidation_conditions": [
+          "整張含費可負擔且多期獲利及估值支持配置"
+        ],
+        "risk_flags": [
+          "整張資金不足"
+        ]
+      },
+      {
+        "symbol": "2464",
+        "security_short_name": "盟立",
+        "security_label": "盟立（2464）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.87,
+        "thesis": "盟立（2464）單張權重由12月10日約9.25%升至9.82%。9月營收年增77.97%，第二季營益率約4.36%，延續對成長轉化為獲利的疑慮。",
+        "invalidation_conditions": [
+          "後續營益率改善且現金流與估值支持配置"
+        ],
+        "risk_flags": [
+          "營益率偏薄",
+          "本日逆勢下跌"
+        ]
+      },
+      {
+        "symbol": "2308",
+        "security_short_name": "台達電",
+        "security_label": "台達電（2308）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.97,
+        "thesis": "台達電（2308）單張權重由52.72%升至55.73%。9月營收年增14.61%，低於累計37.22%，維持迴避過半淨值的單一曝險。",
+        "invalidation_conditions": [
+          "單張曝險明顯降低且多期獲利與估值支持配置"
+        ],
+        "risk_flags": [
+          "單張超過半數淨值"
+        ]
+      },
+      {
+        "symbol": "6669",
+        "security_short_name": "緯穎",
+        "security_label": "緯穎（6669）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.98,
+        "thesis": "緯穎（6669）單張權重由80.34%升至84.10%。9月營收近倍增，第二季負債比約75.35%，集中與財務風險仍高。",
+        "invalidation_conditions": [
+          "整張集中度明顯下降且現金流及多期獲利支持估值"
+        ],
+        "risk_flags": [
+          "單張逾八成淨值",
+          "負債比偏高"
+        ]
+      },
+      {
+        "symbol": "6285",
+        "security_short_name": "啟碁",
+        "security_label": "啟碁（6285）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.88,
+        "thesis": "啟碁（6285）由252元漲至277元，單張權重升至13.91%。9月營收年增64.05%，第二季營益率約5%，重評後仍缺現金流支持，不追漲。",
+        "invalidation_conditions": [
+          "多期利潤率與現金流支持成長，且估值合理"
+        ],
+        "risk_flags": [
+          "單日漲9.92%",
+          "獲利轉化待查"
+        ]
+      },
+      {
+        "symbol": "2891",
+        "security_short_name": "中信金",
+        "security_label": "中信金（2891）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.84,
+        "thesis": "中信金（2891）由52.80元回升至55.30元。8月營收年減32.01%、累計年增36.50%，前次金融業獲利與資產品質疑慮未解除。",
+        "invalidation_conditions": [
+          "近期獲利、資本適足性與資產品質支持估值"
+        ],
+        "risk_flags": [
+          "營收資料僅至8月",
+          "金融業風險指標不足"
+        ]
+      },
+      {
+        "symbol": "2408",
+        "security_short_name": "南亞科",
+        "security_label": "南亞科（2408）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.85,
+        "thesis": "南亞科（2408）由289元回升至299.50元，單張約占15.04%。9月營收年增576.62%，第二季營益率約69.08%，仍需驗證跨週期獲利。",
+        "invalidation_conditions": [
+          "比較基期與正常化獲利釐清，估值支持整張配置"
+        ],
+        "risk_flags": [
+          "循環獲利風險",
+          "單張約占15%淨值"
+        ]
+      },
+      {
+        "symbol": "0050",
+        "security_short_name": "元大台灣50",
+        "security_label": "元大台灣50（0050）",
+        "action": "BUY",
+        "target_lots": 1,
+        "confidence": 0.68,
+        "thesis": "元大台灣50（0050）由前次90元升至93.15元，收復90.30元重評參考價。市場連續四個交易日漲家多於跌家，本日擴大至1465比383。相較前次，廣度與價格確認改善，選擇以合格被動台股ETF回補一張，收盤估本金占淨值4.68%。基金細項仍待查，因此限制初始部位。",
+        "invalidation_conditions": [
+          "指定日官方開盤、商品資格、交易狀態、帳務或含費資金檢查未通過",
+          "成交後市場再度普跌且基金收破90.30元，重評退出",
+          "基金資料顯示成分過度集中、重大溢價或持續追蹤偏離"
+        ],
+        "risk_flags": [
+          "成分權重、折溢價與追蹤差異未知",
+          "次日開盤跳空",
+          "反彈可能反轉"
+        ]
+      },
+      {
+        "symbol": "2345",
+        "security_short_name": "智邦",
+        "security_label": "智邦（2345）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.98,
+        "thesis": "智邦（2345）收1840元，與前次持平，單張仍占92.39%。9月營收年增66.13%，不足以支持接近全帳戶的曝險。",
+        "invalidation_conditions": [
+          "整張曝險大幅降低且持續獲利與估值支持配置"
+        ],
+        "risk_flags": [
+          "單張逾九成淨值",
+          "現金緩衝不足"
+        ]
+      },
+      {
+        "symbol": "6213",
+        "security_short_name": "聯茂",
+        "security_label": "聯茂（6213）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.91,
+        "thesis": "聯茂（6213）由471元降至458.50元，單張權重降至23.02%。9月營收年增110.74%，仍需多期本業獲利支持大型部位。",
+        "invalidation_conditions": [
+          "多期本業獲利及估值足以支持整張配置"
+        ],
+        "risk_flags": [
+          "單張逾兩成淨值",
+          "價格續弱"
+        ]
+      },
+      {
+        "symbol": "2383",
+        "security_short_name": "台光電",
+        "security_label": "台光電（2383）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.99,
+        "thesis": "台光電（2383）單張本金由378萬元降至372.5萬元，仍遠超可用現金。9月營收年增168.87%，維持成長研究。",
+        "invalidation_conditions": [
+          "含費整張可負擔且成長持續性及估值支持配置"
+        ],
+        "risk_flags": [
+          "整張資金不足"
+        ]
+      },
+      {
+        "symbol": "3711",
+        "security_short_name": "日月光投控",
+        "security_label": "日月光投控（3711）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.93,
+        "thesis": "日月光投控（3711）單張權重由26.41%升至27.51%。9月營收年增45.52%，第二季負債比約60.87%，延續現金流與部位風險查核。",
+        "invalidation_conditions": [
+          "營運現金流及估值足以支持整張曝險"
+        ],
+        "risk_flags": [
+          "單張逾四分之一淨值",
+          "負債支撐待查"
+        ]
+      },
+      {
+        "symbol": "2313",
+        "security_short_name": "華通",
+        "security_label": "華通（2313）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.86,
+        "thesis": "華通（2313）由187元降至180元，市場普漲時下跌3.74%。9月營收年增15.02%，第二季EPS為2.50元，仍待本業獲利延續。",
+        "invalidation_conditions": [
+          "後續營收及營業利益持續成長，估值支持配置"
+        ],
+        "risk_flags": [
+          "相對弱勢",
+          "獲利持續性待查"
+        ]
+      },
+      {
+        "symbol": "2049",
+        "security_short_name": "上銀",
+        "security_label": "上銀（2049）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.9,
+        "thesis": "上銀（2049）首次評估。9月營收年增30.14%，第二季EPS為4.03元，本日漲9.91%後單張占19.21%，暫緩追價。",
+        "invalidation_conditions": [
+          "多期本業獲利及估值支持整張曝險"
+        ],
+        "risk_flags": [
+          "單日漲9.91%",
+          "單張接近兩成淨值"
+        ]
+      },
+      {
+        "symbol": "2395",
+        "security_short_name": "研華",
+        "security_label": "研華（2395）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.95,
+        "thesis": "研華（2395）首次評估。9月營收年增73.14%，第二季營益率約19.04%，但本日漲9.92%後單張占42.83%，不承擔此集中部位。",
+        "invalidation_conditions": [
+          "整張曝險明顯下降且多期獲利及估值支持配置"
+        ],
+        "risk_flags": [
+          "單日漲9.92%",
+          "單張逾四成淨值"
+        ]
+      },
+      {
+        "symbol": "2368",
+        "security_short_name": "金像電",
+        "security_label": "金像電（2368）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.93,
+        "thesis": "金像電（2368）單張權重由34.14%降至33.34%。9月營收年增55.46%但月減10.25%，集中度與營收動能疑慮仍在。",
+        "invalidation_conditions": [
+          "營收動能回穩且獲利與估值足以補償集中風險"
+        ],
+        "risk_flags": [
+          "單張約占三分之一淨值",
+          "營收月減"
+        ]
+      },
+      {
+        "symbol": "3189",
+        "security_short_name": "景碩",
+        "security_label": "景碩（3189）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.9,
+        "thesis": "景碩（3189）由411元回升至431元，單張權重增至21.64%。9月營收年增44.47%，仍缺現金流及估值支持。",
+        "invalidation_conditions": [
+          "營運現金流與多期獲利足以支持整張配置"
+        ],
+        "risk_flags": [
+          "單張逾兩成淨值",
+          "現金流轉化待查"
+        ]
+      },
+      {
+        "symbol": "3653",
+        "security_short_name": "健策",
+        "security_label": "健策（3653）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.99,
+        "thesis": "健策（3653）單張本金由542.5萬元降至522萬元，仍超出預算。9月營收年增79.97%但月減5.32%，維持觀望。",
+        "invalidation_conditions": [
+          "含費整張可負擔且近期營運與估值支持配置"
+        ],
+        "risk_flags": [
+          "整張資金不足",
+          "營收月減"
+        ]
+      },
+      {
+        "symbol": "6223",
+        "security_short_name": "旺矽",
+        "security_label": "旺矽（6223）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.99,
+        "thesis": "旺矽（6223）首次決策評估。9月營收年增82.23%，本日下跌7.48%後單張本金仍達346.5萬元，超過可用現金。",
+        "invalidation_conditions": [
+          "含費單張可負擔且多期獲利與估值支持配置"
+        ],
+        "risk_flags": [
+          "整張資金不足",
+          "單日跌7.48%"
+        ]
+      },
+      {
+        "symbol": "3081",
+        "security_short_name": "聯亞",
+        "security_label": "聯亞（3081）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.97,
+        "thesis": "聯亞（3081）單張權重由75.06%升至79.33%。9月營收年增190.16%，仍不足以支持近八成淨值的單一部位。",
+        "invalidation_conditions": [
+          "整張曝險大幅下降且成長持續性及估值獲確認"
+        ],
+        "risk_flags": [
+          "集中度極高",
+          "高成長持續性未知"
+        ]
+      },
+      {
+        "symbol": "2303",
+        "security_short_name": "聯電",
+        "security_label": "聯電（2303）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.8,
+        "thesis": "聯電（2303）由86元升至88.60元，單張約占4.45%。9月營收年增27.22%，第二季營益率約20.21%，但稅前利益仍約為營業利益2.36倍，維持獲利來源查核。",
+        "invalidation_conditions": [
+          "稅前利益差額釐清且經常性獲利支持估值",
+          "營收或營業利益顯著轉弱時降低研究優先序"
+        ],
+        "risk_flags": [
+          "業外收益持續性未知"
+        ]
+      },
+      {
+        "symbol": "2317",
+        "security_short_name": "鴻海",
+        "security_label": "鴻海（2317）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.8,
+        "thesis": "鴻海（2317）由222.50元升至228元，單張權重增至11.45%。9月營收年增38.42%、月增25.70%，但第二季營益率約3.67%，維持現金流查核。",
+        "invalidation_conditions": [
+          "多期利潤率、營運現金流及估值支持配置",
+          "營收或本業獲利顯著轉弱"
+        ],
+        "risk_flags": [
+          "營益率偏薄",
+          "成本及資金需求敏感"
+        ]
+      },
+      {
+        "symbol": "2880",
+        "security_short_name": "華南金",
+        "security_label": "華南金（2880）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.85,
+        "thesis": "華南金（2880）首次評估。8月營收年增11.95%、累計年增27.69%，第二季EPS為1.24元。單張約占1.81%，先核對近期獲利及金融業風險。",
+        "invalidation_conditions": [
+          "近期獲利、資本適足性、資產品質與估值支持配置"
+        ],
+        "risk_flags": [
+          "營收僅至8月",
+          "金融業風險指標不足",
+          "本日逆勢下跌"
+        ]
+      },
+      {
+        "symbol": "2327",
+        "security_short_name": "國巨*",
+        "security_label": "國巨*（2327）",
+        "action": "HOLD",
+        "target_lots": 0,
+        "confidence": 0.89,
+        "thesis": "國巨*（2327）單張權重由17.40%升至17.82%。9月營收年增46.12%，第二季負債比約64.73%，仍待現金流與償債能力佐證。",
+        "invalidation_conditions": [
+          "多期獲利及現金流足以支持負債負擔與現價"
+        ],
+        "risk_flags": [
+          "負債比偏高",
+          "單張超過15%淨值"
+        ]
+      }
+    ],
+    "portfolio_summary": "紙上決策為買進元大台灣50（0050）1張，其餘29檔觀望，無持股可賣。市場廣度連續偏正並再次擴大，支持恢復有限市場曝險。按收盤估計含費約93,283元，約占淨值4.68%，預估保留可用現金1,898,367元。實際成交依12月22日官方開盤及安全檢查判定。",
+    "no_trade_reason": null
+  },
+  "watch_candidates": [
+    {
+      "rank": 1,
+      "symbol": "2303",
+      "security_short_name": "聯電",
+      "security_label": "聯電（2303）",
+      "observation_reason": "聯電（2303）9月營收年增27.22%，第二季營益率約20.21%，單張約占4.45%，具小額個股配置研究價值。",
+      "missing_buy_conditions": [
+        "稅前利益與營業利益差額拆解",
+        "經常性獲利及合理估值"
+      ],
+      "risk_flags": [
+        "業外收益可能波動"
+      ],
+      "invalidation_conditions": [
+        "營收年增轉負或本業獲利顯著下降"
+      ]
+    },
+    {
+      "rank": 2,
+      "symbol": "2317",
+      "security_short_name": "鴻海",
+      "security_label": "鴻海（2317）",
+      "observation_reason": "鴻海（2317）9月營收年增38.42%、累計年增39.53%，近期收盤由206元回升至228元，成長與價格均值得追蹤。",
+      "missing_buy_conditions": [
+        "多期營益率穩定",
+        "營運現金流與估值支持約11.45%的單張部位"
+      ],
+      "risk_flags": [
+        "營益率約3.67%"
+      ],
+      "invalidation_conditions": [
+        "營收成長反轉或營業利益率持續下降"
+      ]
+    },
+    {
+      "rank": 3,
+      "symbol": "2408",
+      "security_short_name": "南亞科",
+      "security_label": "南亞科（2408）",
+      "observation_reason": "南亞科（2408）9月營收年增576.62%，第二季營益率約69.08%，負債占資產約16.78%，值得研究獲利週期。",
+      "missing_buy_conditions": [
+        "比較基期及跨週期獲利",
+        "正常化估值與部位風險評估"
+      ],
+      "risk_flags": [
+        "高利潤率可能無法延續",
+        "近期雙向波動"
+      ],
+      "invalidation_conditions": [
+        "營收與獲利同步顯著轉弱"
+      ]
+    },
+    {
+      "rank": 4,
+      "symbol": "6285",
+      "security_short_name": "啟碁",
+      "security_label": "啟碁（6285）",
+      "observation_reason": "啟碁（6285）9月營收年增64.05%、累計年增40.91%，單張約占13.91%，優先檢驗成長品質。",
+      "missing_buy_conditions": [
+        "營益率與現金流改善",
+        "急漲後估值仍有支持"
+      ],
+      "risk_flags": [
+        "單日漲9.92%",
+        "營益率約5%"
+      ],
+      "invalidation_conditions": [
+        "營收成長放緩且利潤率惡化"
+      ]
+    },
+    {
+      "rank": 5,
+      "symbol": "2891",
+      "security_short_name": "中信金",
+      "security_label": "中信金（2891）",
+      "observation_reason": "中信金（2891）單張約占2.78%，第二季EPS為1.96元，可研究金融股分散配置價值。",
+      "missing_buy_conditions": [
+        "近期獲利與營收更新",
+        "資本適足性及資產品質",
+        "合理估值"
+      ],
+      "risk_flags": [
+        "8月營收年減32.01%",
+        "金融業資料時效有限"
+      ],
+      "invalidation_conditions": [
+        "資產品質惡化或資本緩衝下降"
+      ]
+    }
+  ],
+  "analysis": {
+    "market": "12月21日共1972檔交易，1465檔上漲、383檔下跌、124檔持平，上漲占74.29%。12月16日至21日四個交易日漲家均多於跌家，今日較12月18日991比829明顯改善。成交值約8320億元，低於前次約1.17兆元，量能未同步擴張。上市產業代碼24有91檔上漲、2檔下跌，代碼27有39檔上漲、3檔下跌。整體反彈具廣度，但仍有個股逆勢走弱。研究範圍限於提供的30檔候選。",
+    "portfolio": "現金、可用現金及淨值均為1,991,650元，持股市值、保留款、應收、應付及待成交委託均為零，帳務金額一致。累計報酬−0.4175%，回撤約0.5847%。上週空手期間未參與市場反彈，僅作參考。本次以市場廣度延續、元大台灣50（0050）收復重評價及單張可控為買進依據。估計一張成交後現金比重約95.32%，保留後續配置彈性。",
+    "financial": "29檔個股具封存月營收及第二季財報，金融股營收截至8月，其餘截至9月。台積電（2330）9月營收年增54.65%，但整張不可負擔。南亞科（2408）獲利率高，仍須評估循環性。聯電（2303）及南亞（1303）須辨別經常性收益，鴻海（2317）及啟碁（6285）須驗證薄利下的現金流。元大台灣50（0050）依合格被動台股ETF分類、價格及市場廣度評估，企業月營收與季度財報缺項不直接衡量基金價值。",
+    "risk": "七檔個股按收盤估算的單張本金超過可用現金，另有多檔雖可支付但集中度過高。投資權重參數未強制啟用，本次自主採低曝險配置。元大台灣50（0050）收盤93.15元，單張本金93,150元，估計手續費約133元。若開盤較收盤高10%，含費成本約102,611元，仍有充分資金，惟跳空會降低進場價格優勢。若按收盤估算部位下跌10%，市值損失約9,315元，占目前淨值約0.47%，未計退出費稅。基金集中度及折溢價未知，因此暫不擴大張數。公司事件偵測有限，若出現帳務疑慮，相關績效須待查核。",
+    "next_session_plan": "12月22日依NEXT_OFFICIAL_OPEN處理元大台灣50（0050）紙上買單1張、共1000股。核對指定日正式商品資格、交易狀態、官方開盤價、資金及費用、委託義務與帳務一致性。必要證據不足時不得認定成交或以後日價格補成交。成交後依實際成本重算曝險，若市場轉為普跌且基金收破90.30元，重評持有。後續優先查核基金成分、折溢價、追蹤差異及研究清單的獲利品質，未確認前暫不加碼。",
+    "data_gaps": [
+      "元大台灣50（0050）缺基金淨值、折溢價、成分權重及追蹤差異，無法確認定價與集中風險。",
+      "個股財報截至2026年第二季，月營收截至8月或9月，缺少更新期間、多期現金流及完整估值比較。",
+      "中信金（2891）及華南金（2880）缺近期資本適足性、資產品質及獲利來源資料。",
+      "重大訊息僅部分涵蓋所提供的上市標的，無已驗證公告，不能推論沒有重大事件。",
+      "12月21日官方日終行情及商品分類依例外政策採截止後、決策期限前封存版本，可能包含18時30分後修訂，無法證明為研究截止時的精確版本。",
+      "12月22日官方開盤價與正式成交資格尚未確定，所有收盤成本均為估算。",
+      "公司事件採有限偵測，未保證完整涵蓋，歷史未調整價格不能直接視為含息總報酬。"
+    ]
+  }
+}
