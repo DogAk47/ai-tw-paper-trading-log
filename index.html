@@ -4,116 +4,102 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
-    <title>AI 臺股紙上投資觀察</title>
+    <meta name="description" content="AI 自己研究臺股、自己決定買賣的紙上投資公開紀錄。金額皆為模擬，不是投資建議。">
+    <title>AI 台股模擬實驗室</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
-    <main class="research-page" aria-labelledby="page-title">
-      <header class="page-header">
-        <p class="eyebrow">PAPER TRADING RESEARCH LOG</p>
-        <div class="title-row">
-          <div>
-            <h1 id="page-title">AI 臺股紙上投資觀察</h1>
-            <p class="lede">每日決策、觀望理由與資料狀態的唯讀紀錄。</p>
+    <header class="app-header">
+      <div class="brand"><span class="brand-mark">AI</span><span>台股模擬實驗室<small>Paper Trading Lab</small></span></div>
+      <nav class="main-nav" aria-label="主要導覽">
+        <button type="button" data-view="today" aria-current="page">今日結果</button>
+        <button type="button" data-view="trades">買賣紀錄</button>
+        <button type="button" data-view="account">持倉與績效</button>
+        <button type="button" data-view="reflections">反思</button>
+        <button type="button" data-view="about">說明</button>
+      </nav>
+    </header>
+    <div class="safety-strip"><span class="live-dot"></span>完全模擬，金額皆為模擬　沒有連接券商，不會真的買賣股票，也不是投資建議</div>
+
+    <main class="shell">
+      <div id="stale-notice" class="report-notice" role="status" hidden></div>
+      <section id="load-error" class="report-notice" role="alert" hidden>
+        <div><strong>資料無法顯示</strong><p>最新公開資料不存在或格式不正確，頁面沒有使用舊資料替代。</p></div>
+      </section>
+      <p id="loading" class="empty-state">正在讀取最新資料。</p>
+      <noscript><p class="empty-state">這個頁面需要開啟 JavaScript 才能顯示資料。</p></noscript>
+
+      <section id="view-today" class="view" hidden>
+        <header class="page-heading">
+          <div><p class="eyebrow">AI 的紙上投資 · 先看結論</p><h1 tabindex="-1">投資近況</h1></div>
+          <p id="updated-at" class="updated-note"></p>
+        </header>
+        <div class="focus-layout">
+          <div class="focus-main">
+            <section class="focus-section" aria-labelledby="performance-title">
+              <div class="focus-section-heading"><h2 id="performance-title"><span class="step-number">1</span>投資結果</h2><span id="performance-date" class="focus-date"></span></div>
+              <div id="performance"></div>
+            </section>
+            <section class="focus-section" aria-labelledby="decision-title">
+              <div class="focus-section-heading"><h2 id="decision-title"><span class="step-number">2</span>最近做了什麼</h2><span id="decision-date" class="focus-date"></span></div>
+              <div id="decision"></div>
+            </section>
+            <section class="focus-section" aria-labelledby="watch-title">
+              <div class="focus-section-heading"><h2 id="watch-title"><span class="step-number">3</span>接下來關注什麼</h2></div>
+              <p class="section-caption">AI 優先觀望前五名 · 研究順序，不是買進委託</p>
+              <div id="watch"></div>
+            </section>
           </div>
-          <div class="run-state" aria-live="polite">
-            <span id="run-status" class="status-label">載入中</span>
-            <time id="market-date">—</time>
-          </div>
+          <aside class="focus-sidebar" aria-label="分析與反思">
+            <section class="focus-side-section"><h2>反思有什麼結論</h2><div id="reflection-digest"></div></section>
+            <section class="focus-side-section"><h2>資料更新到哪一天</h2><dl id="freshness" class="freshness-list"></dl></section>
+          </aside>
         </div>
-        <dl id="metadata" class="metadata" aria-label="報告資訊"></dl>
-      </header>
-
-      <section class="status-section" aria-labelledby="status-heading">
-        <h2 id="status-heading">本次結果</h2>
-        <p id="status-message" class="status-message">正在讀取最新資料。</p>
-        <p id="no-trade-reason" class="no-trade-reason" hidden></p>
+        <div id="analysis"></div>
       </section>
 
-      <div id="completed-content" hidden>
-        <section class="summary-section" aria-labelledby="summary-heading">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker">DECISION</p>
-              <h2 id="summary-heading">模擬操作</h2>
-            </div>
-            <span id="portfolio-view" class="quiet-value">—</span>
-          </div>
-          <p id="portfolio-summary" class="editorial-copy"></p>
-          <div class="table-shell">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">標的</th>
-                  <th scope="col">動作</th>
-                  <th scope="col">張數</th>
-                  <th scope="col">信心</th>
-                  <th scope="col">理由</th>
-                </tr>
-              </thead>
-              <tbody id="actions-body"></tbody>
-            </table>
-          </div>
-          <p id="actions-empty" class="empty-line" hidden>本日沒有個別標的動作。</p>
-        </section>
-
-        <section class="analysis-section" aria-labelledby="analysis-heading">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker">ANALYSIS</p>
-              <h2 id="analysis-heading">研究摘要</h2>
-            </div>
-          </div>
-          <dl id="analysis-grid" class="analysis-grid"></dl>
-        </section>
-
-        <section class="watch-section" aria-labelledby="watch-heading">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker">WATCHLIST</p>
-              <h2 id="watch-heading">AI 優先觀望</h2>
-            </div>
-            <span id="watch-count" class="quiet-value">0 檔</span>
-          </div>
-          <div class="table-shell">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">排名</th>
-                  <th scope="col">標的</th>
-                  <th scope="col">觀望理由</th>
-                  <th scope="col">尚缺條件</th>
-                  <th scope="col">風險</th>
-                </tr>
-              </thead>
-              <tbody id="watch-body"></tbody>
-            </table>
-          </div>
-          <p id="watch-empty" class="empty-line" hidden>本次沒有優先觀望標的。</p>
-        </section>
-
-        <section class="gaps-section" aria-labelledby="gaps-heading">
-          <div class="section-heading">
-            <div>
-              <p class="section-kicker">DATA QUALITY</p>
-              <h2 id="gaps-heading">資料缺口</h2>
-            </div>
-          </div>
-          <ul id="data-gaps" class="plain-list"></ul>
-          <p id="gaps-empty" class="empty-line" hidden>本次沒有另外標示的資料缺口。</p>
-        </section>
-      </div>
-
-      <section id="load-error" class="load-error" hidden aria-live="assertive">
-        <h2>資料無法顯示</h2>
-        <p>最新公開資料不存在或格式不正確，頁面沒有使用舊資料替代。</p>
+      <section id="view-trades" class="view" hidden>
+        <header class="page-heading"><div><p class="eyebrow">AI 買了什麼、賣了什麼</p><h1 tabindex="-1">買賣紀錄</h1><p class="lead">每一筆模擬買賣的價格、費用、損益，以及 AI 當時的理由。</p></div></header>
+        <div id="trades"></div>
       </section>
 
-      <footer>
-        <span>完全模擬投資・不連接券商・不送出真實委託</span>
-        <span id="generated-at">更新時間 —</span>
-      </footer>
+      <section id="view-account" class="view" hidden>
+        <header class="page-heading"><div><p class="eyebrow">模擬投資成果</p><h1 tabindex="-1">持倉與績效</h1><p class="lead">模擬本金 200 萬元，已扣除手續費與交易稅。</p></div></header>
+        <div id="account"></div>
+      </section>
+
+      <section id="view-reflections" class="view" hidden>
+        <header class="page-heading"><div><p class="eyebrow">AI 怎麼檢討自己</p><h1 tabindex="-1">週／月反思</h1><p class="lead">AI 每週、每月比較當初的判斷與後來的結果，再決定要不要調整方法。</p></div></header>
+        <div id="reflections"></div>
+      </section>
+
+      <section id="view-about" class="view" hidden>
+        <header class="page-heading"><div><p class="eyebrow">這是什麼</p><h1 tabindex="-1">說明</h1></div></header>
+        <section class="data-panel">
+          <h2>這個實驗在做什麼</h2>
+          <p class="report-copy">讓 AI 自己研究臺股、自己決定買賣，長期觀察它的報酬、判斷品質，以及方法會不會進步。每個交易日收盤後分析一次，成交以下一個交易日的開盤價計算。</p>
+          <ul class="plain-list">
+            <li>所有金額、持股與買賣都是模擬，沒有連接券商，也沒有真實委託。</li>
+            <li>模擬本金 200 萬元，以整張買賣，計入手續費、交易稅與交割時間。</li>
+            <li>不融資、不放空、不當沖，也不碰期貨、選擇權、權證、槓桿型與反向型 ETF。</li>
+            <li>缺少資料時會直接寫出來，不用猜測補齊。</li>
+            <li>內容是研究紀錄，不是投資建議。</li>
+          </ul>
+        </section>
+        <section class="data-panel">
+          <h2>怎麼看這些資料</h2>
+          <ul class="plain-list">
+            <li>「觀望」是 AI 看過資料後決定不買賣；沒有完成分析的日子會另外標示，不算觀望。</li>
+            <li>績效只和同期的加權報酬指數比較，<span id="baseline">起點相同</span>。</li>
+            <li>損益數字依臺股習慣，紅色是賺、綠色是賠。</li>
+            <li id="limitation">股利、減資等公司事件採有限偵測，漏掉時績效可能暫時失真。</li>
+          </ul>
+        </section>
+        <section class="data-panel"><h2>目前使用的版本</h2><dl id="metadata" class="freshness-list"></dl></section>
+      </section>
     </main>
+    <template id="chart-template"><svg tabindex="0" role="img" aria-label="AI 模擬帳戶與加權報酬指數的累計報酬走勢；可用左右方向鍵查看每一天，完整數字在下方「每日數字」"></svg></template>
+    <footer>完全模擬投資 · 不連接券商 · 不送出真實委託</footer>
   </body>
 </html>
