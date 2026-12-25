@@ -88,7 +88,7 @@ function empty(text) {
   return el("p", "empty-state", text);
 }
 
-function table(columns, rows) {
+function table(columns, rows, className) {
   const head = el("tr", "");
   for (const [name, numeric] of columns) {
     const cell = el("th", numeric ? "number" : "", name);
@@ -96,9 +96,13 @@ function table(columns, rows) {
     head.append(cell);
   }
   const body = rows.map((row) =>
-    el("tr", "", ...row.map((value, index) =>
-      value instanceof HTMLTableCellElement ? value : el("td", columns[index][1] ? "number" : "", value))));
-  return el("div", "table-scroll", el("table", "", el("thead", "", head), el("tbody", "", ...body)));
+    el("tr", "", ...row.map((value, index) => {
+      const [name, numeric] = columns[index];
+      const cell = value instanceof HTMLTableCellElement ? value : el("td", numeric ? "number" : "", value);
+      cell.dataset.label = name;
+      return cell;
+    })));
+  return el("div", "table-scroll", el("table", className, el("thead", "", head), el("tbody", "", ...body)));
 }
 
 /* ---------- 今日結果 ---------- */
@@ -316,22 +320,62 @@ function renderTrades(trades) {
 
 /* ---------- 持倉與績效 ---------- */
 
-function positionRow(item) {
+function tradedShares(quantity) {
+  const match = /^([\d,]+) (張|股)$/.exec(quantity);
+  return match ? Number(match[1].replaceAll(",", "")) * (match[2] === "張" ? 1000 : 1) : NaN;
+}
+
+// 用已公開的成交紀錄算出剩餘成本：買進實付金額，減掉已賣出部分的成本（實收金額減已實現損益）。
+// 紀錄不完整，或股數對不上（例如配股、減資）時不顯示，不猜數字。
+function remainingCost(item, account, trades) {
+  if (!trades || trades.filled.length !== trades.buy_count + trades.sell_count || item.pending_shares) return null;
+  let shares = 0;
+  let cost = 0;
+  for (const trade of trades.filled) {
+    if (trade.symbol !== item.symbol || trade.trade_date > account.as_of) continue;
+    const buy = trade.side === "BUY";
+    if (!Number.isFinite(trade.net_amount) || (!buy && !Number.isFinite(trade.realized))) return null;
+    shares += (buy ? 1 : -1) * tradedShares(trade.quantity);
+    cost += buy ? trade.net_amount : trade.realized - trade.net_amount;
+  }
+  return shares === item.shares && cost > 0 ? cost : null;
+}
+
+function positionRow({ item, cost }) {
   const shares = el("td", "number", item.shares.toLocaleString("en-US"));
   if (item.pending_shares) shares.append(el("small", "", `另有待配發 ${item.pending_shares.toLocaleString("en-US")} 股`));
   const price = el("td", "number", item.close_price);
   if (item.price_date) price.append(el("small", "", `停牌中，沿用 ${item.price_date} 的價格`));
-  return [el("strong", "", securityLabel(item)), shares, price, money(item.market_value),
+  const gain = el("td", "number", "—");
+  if (cost) {
+    const value = item.market_value - cost;
+    gain.replaceChildren(el("strong", tone(value), signedMoney(value)), el("small", tone(value), percent(value / cost)));
+  }
+  return [el("strong", "", securityLabel(item)), shares, cost ? (cost / item.shares).toFixed(2) : "—",
+    price, money(item.market_value), gain,
     item.weight === null ? "—" : `${(item.weight * 100).toFixed(2)}%`];
 }
 
-function renderAccount(account) {
+function holdingsNote(rows) {
+  const known = rows.filter((row) => row.cost);
+  if (!known.length) return null;
+  const total = known.reduce((sum, row) => sum + row.item.market_value - row.cost, 0);
+  const missing = rows.length - known.length;
+  return el("p", "section-note",
+    missing ? `不含成本無法核對的 ${missing} 檔，未實現損益合計 ` : "未實現損益合計 ",
+    el("strong", tone(total), signedMoney(total)),
+    "。均價已包含買進手續費；未實現損益還沒扣除將來賣出的手續費和交易稅。");
+}
+
+function renderAccount(account, trades) {
   if (!account) {
     fill("account", empty("目前沒有可公開的帳戶結果。帳務待查時會先停止公開數字。"));
     return;
   }
-  const holdings = account.positions.length
-    ? table([["標的"], ["股數", true], ["收盤價", true], ["市值", true], ["占總資產", true]], account.positions.map(positionRow))
+  const rows = account.positions.map((item) => ({ item, cost: remainingCost(item, account, trades) }));
+  const holdings = rows.length
+    ? table([["標的"], ["股數", true], ["均價", true], ["收盤價", true], ["市值", true], ["未實現損益", true], ["占總資產", true]],
+      rows.map(positionRow), "holdings")
     : empty(account.positions_note || "目前沒有持股。");
   const days = [...account.history].reverse();
   const cashShare = 1 - account.holdings_value / account.nav;
@@ -349,7 +393,7 @@ function renderAccount(account) {
       disclosure("每日數字", "由新到舊",
         table([["交易日"], ["總資產", true], ["累計報酬", true], ["加權報酬指數", true]],
           days.map((day) => [day.date, money(day.nav), percent(day.total_return), percent(day.index_return)])))),
-    panel("目前持有什麼", "持倉", `${account.positions.length} 檔`, holdings),
+    panel("目前持有什麼", "持倉", `${account.positions.length} 檔`, holdingsNote(rows), holdings),
   );
 }
 
@@ -555,7 +599,7 @@ function renderSnapshot(snapshot) {
   renderAnalysis(snapshot.analysis);
   renderSidebar(snapshot);
   renderTrades(snapshot.trades);
-  renderAccount(snapshot.account);
+  renderAccount(snapshot.account, snapshot.trades);
   renderReflections(snapshot.reflections);
   renderMetadata(snapshot.metadata);
   if (snapshot.account) byId("baseline").textContent = `起點都是 ${snapshot.account.history[0].date}`;
