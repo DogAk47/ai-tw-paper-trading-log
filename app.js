@@ -207,11 +207,18 @@ function decisionHeadline({ actions }) {
     .map(([name, items]) => `決定${name}${items.map(securityLabel).join("、")}`).join("；").concat("。");
 }
 
+// 公開時間早於決策期限（隔天 08:00）：那時沒有決策，不代表最後沒有完成。
+function publishedBeforeDeadline(snapshot) {
+  return Date.parse(snapshot.generated_at) < Date.parse(`${snapshot.market_date}T08:00:00+08:00`) + 86400000;
+}
+
 function renderDecisionInto(snapshot, title, aside) {
   if (snapshot.run_status !== "COMPLETED" || !snapshot.decision) {
     const review = snapshot.reason_code === "ACCOUNT_RESULTS_REVIEW_REQUIRED";
-    return [head(title, review ? "帳務待查，暫停公開結果。" : "這一天沒有完成分析。", aside),
-      el("p", "", plain(snapshot.status_message)), review || /不代表|不等於/.test(snapshot.status_message) ? null : note("沒有完成，不等於 AI 決定觀望。")];
+    const early = !review && publishedBeforeDeadline(snapshot);
+    return [head(title, review ? "帳務待查，暫停公開結果。" : early ? "當晚公開時，分析還沒有完成。" : "這一天沒有完成分析。", aside),
+      el("p", "", plain(snapshot.status_message)), review || /不代表|不等於/.test(snapshot.status_message) ? null : note("沒有完成，不等於 AI 決定觀望。"),
+      early ? note("公開之後才完成的分析，不會補到這裡。") : null];
   }
   const { actions, portfolio_summary: summary, portfolio_view: outlook } = snapshot.decision;
   const trades = actions.filter((action) => action.action !== "HOLD");
