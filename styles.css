@@ -41,9 +41,9 @@ main, .view { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--g
 
 /* 每一段是一塊面板：標題在上，日期和連結靠右。 */
 .block { padding: 22px 26px 26px; background: var(--paper); border-radius: 12px; }
-.block > * + *, #decision > * + *, .pro-body > * + *, .more > * + *, .total-words > * + * { margin-top: 12px; }
+.block > * + *, .pro-body > * + *, .more > * + *, .total-words > * + * { margin-top: 12px; }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; } .head h2 { margin-right: auto; font-size: 17px; line-height: 1.6; } .head p { font-size: 14px; color: var(--ink-3); }
-.block > .head + *, #decision > .head + * { margin-top: 10px; }
+.block > .head + * { margin-top: 10px; }
 .line { font-size: 19px; line-height: 1.55; }
 .block p { max-width: 46em; }
 .sub { padding-top: 6px; font-size: 14px; font-weight: 400; color: var(--ink-3); }
@@ -61,7 +61,7 @@ main, .view { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--g
 
 /* 一列一項，點開看細節。 */
 summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
-.rows, .opinions { border-bottom: 1px solid var(--line); } .block > .rows, .block > .opinions, #decision > .opinions { margin-top: 16px; }
+.rows, .opinions { border-bottom: 1px solid var(--line); } .block > .rows, .block > .opinions { margin-top: 16px; }
 .row, .opinion { border-top: 1px solid var(--line); }
 .row > summary, .opinion > summary { display: grid; align-items: baseline; gap: 2px 16px; padding: 11px 0; }
 .row > summary { grid-template-columns: minmax(0, 1fr) 14px; } .watch-row > summary { grid-template-columns: 18px minmax(0, 1fr) 14px; } .opinion > summary { grid-template-columns: 52px 178px minmax(0, 1fr) 14px; }
@@ -97,6 +97,11 @@ summary { cursor: pointer; list-style: none; } summary::-webkit-details-marker {
 .entry { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--line); } .block > .entry { margin-top: 0; } .block > .head + .entry { margin-top: 12px; }
 .entry-when { display: flex; flex-direction: column; align-items: start; gap: 4px; color: var(--ink-3); font-size: 15px; } .entry h3 { font-size: 16px; } .entry .pro { margin-top: 4px; }
 
+/* 選日期 */
+.day-bar { display: flex; justify-content: space-between; gap: 4px 28px; flex-wrap: wrap; align-items: baseline; }
+.day-nav { display: flex; gap: 8px; } .day-nav button { padding: 3px 12px; font-size: 15px; color: var(--ink-2); background: var(--shade); border-radius: 8px; } .day-nav button:hover { color: var(--accent); }
+.day-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 4px; margin-top: 4px; }
+.day-strip button { padding: 3px 0; font-size: 14px; background: var(--accent-soft); border-radius: 6px; } .day-strip button:hover { background: var(--fill); } .day-strip .day-chosen { background: var(--accent); color: var(--on-accent); }
 
 /* 每筆買進和同期大盤：0 在同一條線上，往左是賠、往右是賺。 */
 .versus { list-style: none; padding: 0; } .versus li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 4px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
@@ -136,4 +141,4 @@ footer { padding: 24px var(--side) 40px; font-size: 13px; color: var(--ink-3); }
   .opinion > summary { grid-template-columns: 52px minmax(0, 1fr) 14px; } .opinion > summary > .brief { grid-column: 2; } .opinion > summary::after { grid-column: 3; grid-row: 1; } .opinion[open] .brief { display: none; }
   th, td { padding-right: 12px; }
 }
-@media print { :root { color-scheme: light; } .tools, .menu { display: none; } }
+@media print { :root { color-scheme: light; } .tools, .menu, .day-nav { display: none; } }

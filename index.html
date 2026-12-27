@@ -14,6 +14,7 @@
       <p class="brand">AI 台股模擬實驗室<small>完全模擬，不會真的買賣股票</small></p>
       <nav class="menu" aria-label="主要導覽">
         <button type="button" data-view="today" aria-current="page">首頁</button>
+        <button type="button" data-view="days">每日決策</button>
         <button type="button" data-view="trades">買賣紀錄</button>
         <button type="button" data-view="account">持倉</button>
         <button type="button" data-view="reflections">反思</button>
@@ -34,7 +35,7 @@
         <h1 class="visually-hidden" tabindex="-1">首頁</h1>
         <section id="performance" class="block total" aria-label="總資產"></section>
         <div class="board">
-          <section class="block" aria-label="最近決策"><div id="decision"></div><div id="analysis"></div></section>
+          <section id="decision" class="block" aria-label="最近決策"></section>
           <div class="stack">
             <section id="money" class="block" aria-label="資產分配"></section>
             <section id="watch" class="block" aria-label="優先觀望"></section>
@@ -42,6 +43,12 @@
           <section id="reflection-digest" class="block" aria-label="反思"></section>
           <section id="freshness" class="block block-end" aria-label="資料日期"></section>
         </div>
+      </section>
+
+      <section id="view-days" class="view" hidden>
+        <header class="page-head"><h1 tabindex="-1">每日決策</h1></header>
+        <section id="day-picker" class="block" aria-label="選擇日期"></section>
+        <div id="analysis" class="view" aria-live="polite"></div>
       </section>
 
       <section id="view-trades" class="view" hidden>

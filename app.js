@@ -2,13 +2,28 @@
 
 const DATA_URL = "data/latest.json";
 const SUPPORTED_SCHEMA_VERSION = "public-daily-snapshot-v2";
-const VIEWS = ["today", "trades", "account", "reflections", "about"];
+// 較早的每日檔案用舊格式：沒有帳戶、買賣與反思，部分數字當時沒有公開。
+const EARLIER_SCHEMA_VERSION = "public-daily-snapshot-v1";
+const VIEWS = ["today", "days", "trades", "account", "reflections", "about"];
 const STALE_DAYS = 4;
 const ACTIONS = { BUY: "買進", SELL: "賣出", HOLD: "觀望" };
 const OUTLOOK = { bullish: "偏多", neutral: "中性", defensive: "偏防守" };
 const DAY_MS = 24 * 60 * 60 * 1000;
 const FEW_BUYS = 30;
+// 2026-12-24 以前已經公開的日期；之後的日期由每天的帳戶紀錄帶入。
+const PUBLISHED_DAYS = {
+  "2026-07": "21 22 23 27",
+  "2026-08": "28",
+  "2026-09": "01 03 04 07 09 10 14 15 21 24 28 30",
+  "2026-10": "06 08 13 20 21 22 23 28 29 30",
+  "2026-11": "02 03 04 05 06 09 10 11 13 16 17 18 19 20 23 24 25 26 27 30",
+  "2026-12": "01 02 04 07 08 09 10 11 14 15 16 17 18 21 22 23 24",
+};
+
 let current = null;
+let names = new Map();
+let dayShown = null;
+const savedDays = new Map();
 
 /* ---------- 深色或淺色：沒選過就跟著電腦的設定 ---------- */
 
@@ -296,6 +311,101 @@ function renderSidebar(snapshot) {
       definition("帳戶結算", snapshot.account ? snapshot.account.as_of : "—"),
       definition("網頁更新", taipeiTime(snapshot.generated_at))),
     note("每個交易日深夜更新，不是即時行情。"));
+}
+
+/* ---------- 每日決策 ---------- */
+
+function availableDays() {
+  const days = new Set(Object.entries(PUBLISHED_DAYS).flatMap(([month, list]) =>
+    list.split(" ").map((day) => `${month}-${day}`)));
+  const newest = [...days].sort().pop();
+  for (const { date } of current.account?.history || []) if (date > newest) days.add(date);
+  days.add(current.market_date);
+  return [...days].filter((day) => day <= current.market_date).sort().reverse();
+}
+
+function dayButton(text, day, className) {
+  const button = el("button", className, text);
+  button.type = "button";
+  button.addEventListener("click", () => goTo("days", day));
+  return button;
+}
+
+function renderPicker(days, chosen) {
+  const at = days.indexOf(chosen);
+  const months = [...new Set(days.map((day) => day.slice(0, 7)))];
+  const strip = (month) => el("div", "", el("h3", "sub", `${Number(month.slice(0, 4))} 年 ${Number(month.slice(5))} 月`),
+    el("div", "day-strip", days.filter((day) => day.startsWith(month)).reverse().map((day) => {
+      const button = dayButton(`${Number(day.slice(5, 7))}/${Number(day.slice(8))}`, day, day === chosen ? "day-chosen" : "");
+      if (day === chosen) button.setAttribute("aria-current", "true");
+      return button;
+    })));
+  const calendar = more("選擇其他日期", months.map(strip));
+  calendar.open = byId("day-picker").querySelector("details")?.open || false;
+  fill("day-picker", el("div", "day-bar",
+    el("p", "line", `${chosen.slice(0, 4)} 年 ${dayLabel(chosen)}`),
+    el("div", "day-nav",
+      at < days.length - 1 ? dayButton(`‹ ${dayLabel(days[at + 1])}`, days[at + 1], "") : null,
+      at > 0 ? dayButton(`${dayLabel(days[at - 1])} ›`, days[at - 1], "") : null)),
+  calendar);
+}
+
+// 發布檢查只核准這個寫法：只能讀本站 data/ 底下以日期命名的檔案。
+function dayUrl(day) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Unsupported public day");
+  return `data/${day}.json`;
+}
+
+async function loadDay(day) {
+  if (day === current.market_date) return current;
+  if (!savedDays.has(day)) {
+    const response = await fetch(dayUrl(day));
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const saved = await response.json();
+    if (![EARLIER_SCHEMA_VERSION, SUPPORTED_SCHEMA_VERSION].includes(saved?.schema_version) || saved.market_date !== day) {
+      throw new Error("Unsupported public day");
+    }
+    // 最早的檔案只有代號；同一檔股票在其他日期出現過的名稱可以沿用。
+    for (const item of [...(saved.decision?.actions || []), ...saved.watch_candidates]) {
+      if (!item.security_label && names.has(item.symbol)) item.security_label = names.get(item.symbol);
+    }
+    savedDays.set(day, saved);
+  }
+  return savedDays.get(day);
+}
+
+function dayResult(day) {
+  const point = current.account?.history.find((item) => item.date === day);
+  if (!point) return null;
+  return el("section", "figures", figure("當天總資產", money(point.nav), `${dayLabel(day)}收盤`),
+    figure("累計報酬", percent(point.total_return), "從開始到這一天", tone(point.total_return)),
+    figure("同期大盤", percent(point.index_return), "加權報酬指數"));
+}
+
+async function showDay(wanted) {
+  const days = availableDays();
+  const day = days.includes(wanted) ? wanted : days[0];
+  if (dayShown === day) return;
+  dayShown = day;
+  renderPicker(days, day);
+  fill("analysis", empty("正在讀取這一天的資料。"));
+  let content;
+  try {
+    const saved = await loadDay(day);
+    content = saved
+      ? [dayResult(day),
+        el("section", "block", renderDecisionInto(saved, "當天的決策"), fullAnalysis(saved.analysis),
+          saved.schema_version === EARLIER_SCHEMA_VERSION && saved.decision
+            ? note("這一天使用較早的公開格式，部分數字當時沒有公開。") : null),
+        saved.decision ? block("優先觀望", "AI 當天想多了解的前五名，不代表要買。", null, watchList(saved.watch_candidates)) : null]
+      : [dayResult(day), block("當天的決策", "這一天沒有公開的決策紀錄。")];
+  } catch (error) {
+    console.error("Public day could not be loaded", error);
+    if (dayShown === day) dayShown = null;
+    content = [block("當天的決策", "這一天的資料暫時讀不到。", null, el("p", "", "請稍後再選一次；沒有用其他日期的內容代替。"))];
+  }
+  if (dayShown === day || dayShown === null) fill("analysis", ...content);
 }
 
 /* ---------- 買賣紀錄 ---------- */
@@ -698,12 +808,19 @@ function renderStale(snapshot) {
     el("p", "", "可能是休市，也可能是更新中斷。下面是最後一次成功更新的內容。"));
 }
 
+function rememberNames(snapshot) {
+  const items = [snapshot.decision?.actions, snapshot.watch_candidates, snapshot.account?.positions,
+    snapshot.trades?.filled, snapshot.trades?.pending, snapshot.trades?.unfilled].flat().filter(Boolean);
+  names = new Map(items.filter((item) => item.security_label).map((item) => [item.symbol, item.security_label]));
+}
+
 function renderSnapshot(snapshot) {
   current = snapshot;
+  rememberNames(snapshot);
   renderStale(snapshot);
   renderPerformance(snapshot.account);
-  fill("decision", renderDecisionInto(snapshot, "最近決策", dayLabel(snapshot.market_date)));
-  fill("analysis", fullAnalysis(snapshot.analysis));
+  fill("decision", renderDecisionInto(snapshot, "最近決策", [`${dayLabel(snapshot.market_date)}　`, link("其他日期", "days")]),
+    fullAnalysis(snapshot.analysis));
   renderMoney(snapshot.account, snapshot.trades);
   renderWatch(snapshot);
   renderSidebar(snapshot);
@@ -716,25 +833,27 @@ function renderSnapshot(snapshot) {
   showView();
 }
 
-/* 網址記住目前的頁面，例如 #trades。 */
+/* 網址記住目前的頁面和日期，例如 #days/2026-12-23。 */
 function showView(moveFocus = false) {
   if (!current) return;
-  const name = location.hash.slice(1);
+  const [name, day] = location.hash.slice(1).split("/");
   const target = VIEWS.includes(name) ? name : VIEWS[0];
   for (const view of VIEWS) byId(`view-${view}`).hidden = view !== target;
   for (const button of document.querySelectorAll("[data-view]")) {
     if (button.dataset.view === target) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   }
+  if (target === "days") showDay(day);
   if (moveFocus) {
     window.scrollTo(0, 0);
     byId(`view-${target}`).querySelector("h1").focus({ preventScroll: true });
   }
 }
 
-function goTo(view) {
-  history.pushState(null, "", `#${view}`);
-  showView(true);
+function goTo(view, day) {
+  const same = view === "days" && !byId("view-days").hidden;
+  history.pushState(null, "", `#${view}${day ? `/${day}` : ""}`);
+  showView(!same);
 }
 
 async function loadSnapshot() {
